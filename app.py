@@ -130,6 +130,32 @@ def solve_schedule():
 
     # 4. 會議班 (MT) 限制：不列入現場人力、現場藥師或成熟人力
     # 由於 MT 獨立成單獨 Shift，天然不參與 M, A, E 的現場人數與屬性計算，規範已達成。
+    for e, info in employees.items():
+
+    off_days = sum(x[e, d, 'OFF'] for d in days)
+
+    if info['type'] == 'FT':
+        # 正職固定休 2 天
+        model.Add(off_days == 2)
+
+    else:
+        # 兼職休 3~5 天
+        model.Add(off_days >= 3)
+        model.Add(off_days <= 5)
+
+# ------------------------------------------------------------
+# （可選）依 target_days 限制實際上班天數
+# ------------------------------------------------------------
+for e, info in employees.items():
+
+    work_days = sum(
+        x[e, d, s]
+        for d in days
+        for s in shifts
+        if s != 'OFF'
+    )
+
+    model.Add(work_days == info['target_days'])
 
     # 5. 硬性/軟性 constraints 與軟性權重 penalities
     penalties = []
