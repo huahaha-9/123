@@ -218,7 +218,7 @@ for e, info in employees.items():
     solver.parameters.max_time_in_seconds = 5.0
     status = solver.Solve(model)
 
-    return status, solver, x
+    
 
 # -----------------------------------------------------------------------------
 # 4. 主程式觸發與結果呈現
