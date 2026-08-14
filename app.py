@@ -132,7 +132,7 @@ def solve_schedule():
     # 由於 MT 獨立成單獨 Shift，天然不參與 M, A, E 的現場人數與屬性計算，規範已達成。
     for e, info in employees.items():
 
-    off_days = sum(x[e, d, 'OFF'] for day in days)
+        off_days = sum(x[e, d, 'OFF'] for d in days)
 
     if info['type'] == 'FT':
         # 正職固定休 2 天
